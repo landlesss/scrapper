@@ -1,0 +1,33 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+}
+
+model SeenVacancy {
+  id              Int       @id @default(autoincrement())
+  source          String
+  externalId      String
+  title           String?
+  company         String?
+  url             String?
+  salaryRaw       String?
+  publishedAt     DateTime?
+  firstSeenAt     DateTime  @default(now())
+  isRelevant      Boolean?
+  relevanceScore  Int?
+  relevanceReason String?
+  notified        Boolean   @default(false)
+  notifiedAt      DateTime?
+
+  @@unique([source, externalId])
+}
+
+model Subscriber {
+  id           Int      @id @default(autoincrement())
+  chatId       BigInt   @unique
+  registeredAt DateTime @default(now())
+  active       Boolean  @default(true)
+}

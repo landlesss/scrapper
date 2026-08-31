@@ -1,0 +1,59 @@
+role:
+  titles:
+    - "Frontend Developer"
+    - "Frontend Engineer"
+  seniority:
+    - "Middle"
+    - "Senior"
+
+skills:
+  mustHave:
+    - "React"
+    - "TypeScript"
+  niceToHave:
+    - "Next.js"
+
+location:
+  remoteOnly: true
+
+exclude:
+  companies: []
+  keywords:
+    - "агентство"
+    - "аутстаффинг"
+    - "outstaffing"
+    - "staffing agency"
+
+# Свободный текст — любые нюансы, которые не влезают в структурированные поля выше.
+# Он дословно попадает в промпт LLM.
+notes: |
+  Кандидат ищет строго Frontend-роли — не Fullstack и не Backend.
+  Наличие Node.js/бэкенда в стеке вакансии не делает её более релевантной —
+  оценивать нужно только фронтенд-часть (React/TypeScript). Если позиция по сути
+  бэкендная или fullstack с равным весом на бэкенд — считать нерелевантной.
+
+llm:
+  model: "claude-haiku-4-5-20251001"
+  relevanceThreshold: 60
+
+sources:
+  hh:
+    enabled: true # заблокирован ddos-guard, нужен OAuth-токен — см. README
+searchText: '"frontend developer" OR "frontend engineer"'
+    schedule: remote
+  remoteok:
+    enabled: true
+  weworkremotely:
+    enabled: true
+    feedUrls:
+      - "https://weworkremotely.com/categories/remote-programming-jobs.rss"
+      - "https://weworkremotely.com/categories/remote-front-end-programming-jobs.rss"
+  remotive:
+    enabled: true
+  arbeitnow:
+    enabled: true
+  jobicy:
+    enabled: true
+    tag: frontend
+  himalayas:
+    enabled: true

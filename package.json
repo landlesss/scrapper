@@ -1,0 +1,47 @@
+{
+  "name": "job-radar",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "lint": "eslint",
+    "worker": "tsx watch worker/index.ts",
+    "build:worker": "prisma generate",
+    "start:worker": "prisma migrate deploy && tsx worker/index.ts",
+    "fetch:hh": "tsx scripts/fetch-hh.ts",
+    "fetch:remoteok": "tsx scripts/fetch-remoteok.ts",
+    "fetch:wwr": "tsx scripts/fetch-wwr.ts",
+    "fetch:remotive": "tsx scripts/fetch-remotive.ts",
+    "fetch:arbeitnow": "tsx scripts/fetch-arbeitnow.ts",
+    "fetch:jobicy": "tsx scripts/fetch-jobicy.ts",
+    "fetch:himalayas": "tsx scripts/fetch-himalayas.ts",
+    "score": "tsx scripts/score-vacancies.ts"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "dependencies": {
+    "@anthropic-ai/sdk": "^0.117.1",
+    "@prisma/adapter-better-sqlite3": "^7.9.1",
+    "@prisma/client": "^7.9.1",
+    "dotenv": "^17.4.2",
+    "grammy": "^1.45.1",
+    "next": "16.3.1",
+    "prisma": "^7.9.1",
+    "react": "19.2.8",
+    "react-dom": "19.2.8",
+    "rss-parser": "^3.13.0",
+    "tsx": "^4.23.12",
+    "yaml": "^2.9.0"
+  },
+  "devDependencies": {
+    "@types/node": "^20",
+    "@types/react": "^19",
+    "@types/react-dom": "^19",
+    "eslint": "^9",
+    "eslint-config-next": "16.3.1",
+    "typescript": "^5"
+  }
+}
